@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0b887e.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-157f9d.svg)
-![Themes](https://img.shields.io/badge/Themes-6-7c4dff.svg)
+![Themes](https://img.shields.io/badge/Themes-9-7c4dff.svg)
 ![Output](https://img.shields.io/badge/Output-2560×1440%20Lossless%20WebP-0a8d70.svg)
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-ffb23c.svg)
 
@@ -20,7 +20,7 @@
 
 **给一个标题，得到一张可以直接发布的 2560×1440 无损 WebP 封面。**
 
-MiniNote Cover Design 把一套固定的科技风视觉规范——高饱和主题色背景、顶部科技装饰带、居中超大标题、关键词标签、两侧知识卡、底部分章步骤卡——沉淀成可配置的 JSON 模板和无头浏览器渲染脚本。内置 **6 套主题色模板**，用户未指定时默认使用 **薄荷青绿（`teal`）**。
+MiniNote Cover Design 把一套固定的科技风视觉规范——高饱和主题色背景、顶部科技装饰带、居中超大标题、关键词标签、两侧知识卡、底部分章步骤卡——沉淀成可配置的 JSON 模板和无头浏览器渲染脚本。内置 **9 套主题色模板**（三组共九款），用户未指定时默认使用 **薄荷青绿（`teal`）**。
 
 它既可以作为 **Agent Skill** 交给 AI 自动完成「读文章 → 提炼文案 → 选主题/图标 → 渲染 → 自检 → 交付」，也可以作为普通 **CLI 工具** 独立运行。
 
@@ -32,13 +32,15 @@ MiniNote Cover Design 把一套固定的科技风视觉规范——高饱和主�
 
 ## 主题色模板
 
-默认模板是 **薄荷青绿 `teal`**，不指定主题时自动使用它。另外内置 5 套完整联动的主题色——背景、文字、标签、卡片、顶部符号和图标配色会一起切换，不是简单换个底色。
+默认模板是 **薄荷青绿 `teal`**，不指定主题时自动使用它。另外内置 8 套完整联动的主题色，共三组九款——背景、文字、标签、卡片、顶部符号和图标配色会一起切换，不是简单换个底色。
 
 | 薄荷青绿 `teal`（默认） | 海洋蓝 `ocean` | 星云紫 `violet` |
 |:---:|:---:|:---:|
 | [![teal](assets/themes/teal.webp)](assets/themes/teal.webp) | [![ocean](assets/themes/ocean.webp)](assets/themes/ocean.webp) | [![violet](assets/themes/violet.webp)](assets/themes/violet.webp) |
 | **落日橙 `sunset`** | **森林绿 `forest`** | **玫瑰粉 `rose`** |
 | [![sunset](assets/themes/sunset.webp)](assets/themes/sunset.webp) | [![forest](assets/themes/forest.webp)](assets/themes/forest.webp) | [![rose](assets/themes/rose.webp)](assets/themes/rose.webp) |
+| **暗夜黑金 `midnight`** | **柠檬金黄 `lemon`** | **赤霞红 `crimson`** |
+| [![midnight](assets/themes/midnight.webp)](assets/themes/midnight.webp) | [![lemon](assets/themes/lemon.webp)](assets/themes/lemon.webp) | [![crimson](assets/themes/crimson.webp)](assets/themes/crimson.webp) |
 
 | `theme` | 中文名 | 适合主题 |
 |---|---|---|
@@ -48,12 +50,15 @@ MiniNote Cover Design 把一套固定的科技风视觉规范——高饱和主�
 | `sunset` | 落日橙 | 发布、增长、运营复盘 |
 | `forest` | 森林绿 | 工程实践、效率、生态 |
 | `rose` | 玫瑰粉 | 产品、设计、创意教程 |
+| `midnight` | 暗夜黑金 | 深空、安全、硬核技术、夜间主题 |
+| `lemon` | 柠檬金黄 | 效率、财务、运营增长、活力主题 |
+| `crimson` | 赤霞红 | 热点观察、复盘、品牌、消费主题 |
 
 切换主题只需在配置里写 `"theme": "ocean"`，或在命令行追加 `--theme ocean`；两者都不提供时保持默认 `teal`。
 
 ## 特性
 
-- **6 套主题色模板**：`teal`、`ocean`、`violet`、`sunset`、`forest`、`rose`，默认薄荷青绿。
+- **9 套主题色模板**：`teal`、`ocean`、`violet`、`sunset`、`forest`、`rose`、`midnight`、`lemon`、`crimson`，默认薄荷青绿。
 - **统一的系列感**：主题色切换时背景、文字、标签、卡片、顶部符号和图标联动变化，适合专栏、知识库、教程系列长期使用。
 - **标题永远居中且足够大**：中英文混排自动计算字号；中文标题过长时自动拆成两行，避免缩小到看不清。
 - **真正的无损输出**：设计稿 1600×900，按 1.6x 渲染为 **2560×1440**，使用 `lossless=True, quality=100, method=6` 编码 WebP，保证字体与线条边缘清晰。
@@ -171,7 +176,7 @@ OK .../out/kimi-k3.2-flash.webp (1.66 MB, 2560x1440 无损 WebP)
 
 | 字段 | 作用 | 建议 |
 |---|---|---|
-| `theme` | 封面主题色，默认 `teal` | 可选 `teal` / `ocean` / `violet` / `sunset` / `forest` / `rose` |
+| `theme` | 封面主题色，默认 `teal` | 可选 `teal` / `ocean` / `violet` / `sunset` / `forest` / `rose` / `midnight` / `lemon` / `crimson` |
 | `kicker` | 标题上方眉标 | `英文主题 · 中文体裁` |
 | `title_en` | 英文主标题 | ≤ 12 字符 |
 | `title_cn` | 中文主标题 | 6–10 字 |
@@ -223,7 +228,7 @@ Agent 会读取 `SKILL.md`，提炼标题、标签、四张侧卡和六个章节
 
 ## 设计规范
 
-- 主题色：默认 `teal`（薄荷青绿），可选 `ocean`、`violet`、`sunset`、`forest`、`rose`。
+- 主题色：默认 `teal`（薄荷青绿），可选 `ocean`、`violet`、`sunset`、`forest`、`rose`、`midnight`、`lemon`、`crimson`。
 - 画布：1600×900 设计稿，1.6x 渲染为 2560×1440。
 - 背景：高饱和主题色渐变 + 四周深色晕染 + 中心柔白光晕 + 42px 网格与电路线。
 - 顶部：芯片、节点图、4 个 JetBrains Mono 胶囊标签、数据库、齿轮，以及 `01 / 10`、`</>`、`{ }`、`0101`。
@@ -247,8 +252,8 @@ mininote-cover-design/
 ├── requirements.txt           # Python 依赖
 ├── assets/
 │   ├── poster.webp            # 技能宣传海报（默认青绿主题）
-│   ├── template.html          # 1600×900 封面模板与 6 套主题 CSS 变量
-│   ├── themes/                # 6 套主题色示例（2560×1440 无损 WebP）
+│   ├── template.html          # 1600×900 封面模板与 9 套主题 CSS 变量
+│   ├── themes/                # 9 套主题色示例（2560×1440 无损 WebP）
 │   └── fonts/
 │       ├── README.md          # 字体获取与授权说明
 │       ├── JetBrainsMono-Bold.ttf
@@ -258,7 +263,7 @@ mininote-cover-design/
 │   └── design-spec.md         # 视觉规范与质量检查
 ├── examples/
 │   ├── skill-poster.json
-│   ├── theme-gallery.json     # 六套主题色共用配置
+│   ├── theme-gallery.json     # 九套主题色共用配置
 │   ├── kimi-k3.2-flash.json
 │   └── kimi-k3.2-flash.webp
 └── scripts/
@@ -281,7 +286,7 @@ $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 **怎么换主题色？**
 
-在配置里加 `"theme": "ocean"`，或命令行传 `--theme ocean`。可用：`teal`（默认）、`ocean`、`violet`、`sunset`、`forest`、`rose`。不指定时保持默认薄荷青绿。
+在配置里加 `"theme": "ocean"`，或命令行传 `--theme ocean`。可用：`teal`（默认）、`ocean`、`violet`、`sunset`、`forest`、`rose`、`midnight`、`lemon`、`crimson`。不指定时保持默认薄荷青绿。
 
 **标题太长怎么办？**
 
@@ -316,5 +321,3 @@ $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 - [Mixfont](https://www.mixfont.com/) — Faceted Silken Display
 - [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) — 顶部科技符号字体
 - [方正字库](https://www.foundertype.com/) — 方正粗圆简体
-
-</div>

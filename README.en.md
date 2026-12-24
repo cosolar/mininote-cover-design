@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0b887e.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-157f9d.svg)
-![Themes](https://img.shields.io/badge/Themes-6-7c4dff.svg)
+![Themes](https://img.shields.io/badge/Themes-9-7c4dff.svg)
 ![Output](https://img.shields.io/badge/Output-2560×1440%20Lossless%20WebP-0a8d70.svg)
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-ffb23c.svg)
 
@@ -20,7 +20,7 @@
 
 **Give it a title, get a publish-ready 2560×1440 lossless WebP cover.**
 
-MiniNote Cover Design packages a consistent tech visual system — saturated theme background, top tech decoration strip, oversized centered title, keyword chips, four side cards and six chapter step cards — into a JSON-driven HTML template and a headless-browser renderer. It ships with **6 full color themes** and uses **mint-teal (`teal`) as the default** when no theme is specified.
+MiniNote Cover Design packages a consistent tech visual system — saturated theme background, top tech decoration strip, oversized centered title, keyword chips, four side cards and six chapter step cards — into a JSON-driven HTML template and a headless-browser renderer. It ships with **9 full color themes** (three groups of three) and uses **mint-teal (`teal`) as the default** when no theme is specified.
 
 It works both as an **Agent Skill** (read the article → extract copy → choose theme/icons → render → inspect → deliver) and as a standalone **CLI tool**.
 
@@ -32,19 +32,21 @@ It works both as an **Agent Skill** (read the article → extract copy → choos
 
 ## Color themes
 
-The default theme is **mint-teal `teal`**. Five additional themes switch the entire system — background, typography, chips, cards, top symbols and icon accents — rather than only changing the background color.
+The default theme is **mint-teal `teal`**. Eight additional themes — three groups of three in total — switch the entire system: background, typography, chips, cards, top symbols and icon accents, rather than only changing the background color.
 
 | Mint-teal `teal` (default) | Ocean blue `ocean` | Nebula violet `violet` |
 |:---:|:---:|:---:|
 | [![teal](assets/themes/teal.webp)](assets/themes/teal.webp) | [![ocean](assets/themes/ocean.webp)](assets/themes/ocean.webp) | [![violet](assets/themes/violet.webp)](assets/themes/violet.webp) |
 | **Sunset orange `sunset`** | **Forest green `forest`** | **Rose pink `rose`** |
 | [![sunset](assets/themes/sunset.webp)](assets/themes/sunset.webp) | [![forest](assets/themes/forest.webp)](assets/themes/forest.webp) | [![rose](assets/themes/rose.webp)](assets/themes/rose.webp) |
+| **Midnight black-gold `midnight`** | **Lemon gold `lemon`** | **Crimson red `crimson`** |
+| [![midnight](assets/themes/midnight.webp)](assets/themes/midnight.webp) | [![lemon](assets/themes/lemon.webp)](assets/themes/lemon.webp) | [![crimson](assets/themes/crimson.webp)](assets/themes/crimson.webp) |
 
 Set `"theme": "ocean"` in the config or pass `--theme ocean` on the CLI. When omitted, `teal` is used.
 
 ## Features
 
-- **6 full color themes** — `teal`, `ocean`, `violet`, `sunset`, `forest`, `rose`; default is mint-teal.
+- **9 full color themes** — `teal`, `ocean`, `violet`, `sunset`, `forest`, `rose`, `midnight`, `lemon`, `crimson`; default is mint-teal.
 - **Consistent series look** — every theme shares the same layout skeleton and adapts all colors together.
 - **Oversized centered titles** — automatic sizing for mixed Chinese/English titles, with two-line wrapping for long Chinese titles.
 - **Truly lossless output** — 1600×900 design canvas rendered at 1.6x to **2560×1440**, encoded as lossless WebP (`lossless=True, quality=100, method=6`).
@@ -114,7 +116,7 @@ If Chrome or Edge cannot be found automatically, set `CHROME_PATH` to the browse
 
 | Field | Purpose | Recommendation |
 |---|---|---|
-| `theme` | Cover theme, default `teal` | `teal` / `ocean` / `violet` / `sunset` / `forest` / `rose` |
+| `theme` | Cover theme, default `teal` | `teal` / `ocean` / `violet` / `sunset` / `forest` / `rose` / `midnight` / `lemon` / `crimson` |
 | `kicker` | Small label above the title | `ENGLISH TOPIC · CATEGORY` |
 | `title_en` | English main title | ≤ 12 characters |
 | `title_cn` | Chinese main title | 6–10 characters |
@@ -152,7 +154,7 @@ Then ask the agent to use `mininote-cover-design` with an article title or topic
 
 ## Design specification
 
-- Theme: `teal` by default; also `ocean`, `violet`, `sunset`, `forest`, `rose`.
+- Theme: `teal` by default; also `ocean`, `violet`, `sunset`, `forest`, `rose`, `midnight`, `lemon`, `crimson`.
 - Canvas: 1600×900 design, rendered at 1.6x to 2560×1440.
 - Background: saturated mint-teal gradient, dark teal edge glows, soft white center glow, 42px grid and circuit traces.
 - Top: chip, node graph, four JetBrains Mono capsule labels, database, gear, and `01 / 10`, `</>`, `{ }`, `0101`.

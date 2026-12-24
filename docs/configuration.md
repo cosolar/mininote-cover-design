@@ -6,7 +6,7 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| `theme` | `string` | 否 | 封面主题色；默认 `teal`（薄荷青绿），可选 `ocean`、`violet`、`sunset`、`forest`、`rose`。省略时使用默认青绿主题 |
+| `theme` | `string` | 否 | 封面主题色；默认 `teal`（薄荷青绿），可选 `ocean`、`violet`、`sunset`、`forest`、`rose`、`midnight`、`lemon`、`crimson`。省略时使用默认青绿主题 |
 | `kicker` | `string` | 否 | 标题上方的小眉标，建议格式：`英文主题 · 中文体裁` |
 | `title_en` | `string` | 否 | 英文主标题；与 `title_cn` 至少提供一个。建议 ≤ 12 字符 |
 | `title_cn` | `string` | 否 | 中文主标题；建议 6–10 个汉字，过长会自动缩小或分两行 |
@@ -76,6 +76,9 @@
 | `sunset` | 落日橙 | 珊瑚橙/落日红 + 暖白光晕 | 发布、增长、运营复盘 |
 | `forest` | 森林绿 | 翡翠绿/青草绿 + 清新白光 | 工程实践、效率、生态 |
 | `rose` | 玫瑰粉 | 高饱和玫红/樱花粉 + 柔粉光晕 | 产品、设计、创意教程 |
+| `midnight` | 暗夜黑金 | 深蓝黑底 + 青蓝/靛紫光晕 + 金色点缀 | 深空、安全、硬核技术、夜间主题 |
+| `lemon` | 柠檬金黄 | 高饱和柠檬黄 + 深棕文字 + 紫/青点缀 | 效率、财务、运营增长、活力主题 |
+| `crimson` | 赤霞红 | 高饱和绯红 + 深红棕文字 + 青金点缀 | 热点观察、复盘、品牌、消费主题 |
 
 切换方式：
 
@@ -126,7 +129,7 @@ python scripts/build_cover.py --config examples/theme-gallery.json --theme viole
 
 ```text
 python scripts/build_cover.py --config <config.json> --out <cover.webp>
-                              [--theme <teal|ocean|violet|sunset|forest|rose>]
+                              [--theme <teal|ocean|violet|sunset|forest|rose|midnight|lemon|crimson>]
                               [--font-dir <fonts_dir>]
                               [--html-out <debug.html>]
                               [--version]

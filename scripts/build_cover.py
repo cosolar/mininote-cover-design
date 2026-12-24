@@ -20,7 +20,7 @@ from pathlib import Path
 
 from PIL import Image
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = SKILL_ROOT / "assets" / "template.html"
@@ -54,7 +54,7 @@ ICONS = {
 }
 
 ICON_THEMES = ["teal", "blue", "green", "aqua", "amber", "coral", "sea", "leaf"]
-COVER_THEMES = ["teal", "ocean", "violet", "sunset", "forest", "rose"]
+COVER_THEMES = ["teal", "ocean", "violet", "sunset", "forest", "rose", "midnight", "lemon", "crimson"]
 DEFAULT_THEME = "teal"
 NODE_THEMES = ["teal", "blue", "green", "aqua"]
 PILL_THEMES = ["amber", "teal", "coral", "aqua", "sea", "leaf"]

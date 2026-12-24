@@ -35,7 +35,10 @@ jobs:
           from pathlib import Path
           from PIL import Image
           paths = [Path("examples/kimi-k3.2-flash.webp")] + sorted(Path("assets/themes").glob("*.webp"))
-          assert len(paths) == 7, paths
+          assert len(paths) == 10, paths
+          expected = {"teal","ocean","violet","sunset","forest","rose","midnight","lemon","crimson"}
+          actual = {p.stem for p in Path("assets/themes").glob("*.webp")}
+          assert actual == expected, actual
           for p in paths:
               assert p.read_bytes()[12:16] == b"VP8L", f"not lossless WebP: {p}"
               im = Image.open(p)
