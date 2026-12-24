@@ -29,14 +29,17 @@ jobs:
               assert isinstance(data, dict), path
               print("OK", path)
           PY
-      - name: Verify example output
+      - name: Verify example outputs
         run: |
           python - <<'PY'
           from pathlib import Path
           from PIL import Image
-          p = Path("examples/kimi-k3.2-flash.webp")
-          im = Image.open(p)
-          assert im.format == "WEBP", im.format
-          assert im.size == (2560, 1440), im.size
-          print("OK", p, im.size)
+          paths = [Path("examples/kimi-k3.2-flash.webp")] + sorted(Path("assets/themes").glob("*.webp"))
+          assert len(paths) == 7, paths
+          for p in paths:
+              assert p.read_bytes()[12:16] == b"VP8L", f"not lossless WebP: {p}"
+              im = Image.open(p)
+              assert im.format == "WEBP", (p, im.format)
+              assert im.size == (2560, 1440), (p, im.size)
+              print("OK", p, im.size, "VP8L")
           PY

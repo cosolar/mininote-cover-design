@@ -1,18 +1,19 @@
 ---
 name: mininote-cover-design
-description: 制作高饱和薄荷青绿风格的科技知识库、教程、文章封面，输出 2560×1440 无损 WebP（16:9）。当用户提供文章标题、知识库标题或教程主题并要求生成/设计封面、头图、知识库封面时使用；也用于迭代既有科技风封面的文案、图标、配色与标题排版。
+description: 制作高饱和科技风的知识库、教程、文章封面，内置 6 套主题色（默认薄荷青绿），输出 2560×1440 无损 WebP（16:9）。当用户提供文章标题、知识库标题或教程主题并要求生成/设计封面、头图、知识库封面时使用；也用于迭代替换主题色、文案、图标与标题排版。
 ---
 
-# MiniNote 薄荷青绿科技封面
+# MiniNote 科技风封面
 
-把任意文章、教程或知识库主题设计成统一的「薄荷青绿科技风」封面，并交付单张无损 WebP。
+把任意文章、教程或知识库主题设计成统一的「薄荷青绿科技风」封面，并交付单张无损 WebP。内置 6 套主题色模板，**用户未指定主题色时始终使用默认 `teal`（薄荷青绿）**。
 
 > 字体文件因授权原因不随仓库分发。首次使用前请阅读 `assets/fonts/README.md`，把所需字体放入 `assets/fonts/`，或运行脚本时通过 `--font-dir` 指定目录。
 
 ## 固定视觉规范
 
+- 主题色：默认 `teal`（薄荷青绿）；可选 `ocean`（海洋蓝）、`violet`（星云紫）、`sunset`（落日橙）、`forest`（森林绿）、`rose`（玫瑰粉）。只有用户明确要求换色时才覆盖默认 `teal`。
 - 画布：设计稿 1600×900（16:9），按 1.6x 渲染输出 **2560×1440**，最终输出**无损 WebP**（`lossless=True, quality=100, method=6`），保证文字与线条边缘清晰；体积通常 1–3 MB。
-- 背景：高饱和薄荷青绿渐变 + 四周深青绿晕染 + 中心柔白光晕 + 细网格与电路线，避免改成浅淡粉彩。
+- 背景：高饱和主题色渐变 + 四周深色晕染 + 中心柔白光晕 + 细网格与电路线；禁止改成浅淡粉彩。
 - 顶部：固定科技装饰带（芯片、节点图、胶囊标签、数据库、齿轮、`01 / 10`、`</>`、`{ }`、`0101`）。
 - 中央：小眉标（kicker）、6 个关键词标签、超大主标题、副标题；全部水平居中，主标题视觉中心落在画布中部。
 - 两侧：左上、左下、右上、右下共 4 张圆角知识卡，每张包含双色圆角图标徽章 + 方正粗圆大字标签。
@@ -33,6 +34,7 @@ description: 制作高饱和薄荷青绿风格的科技知识库、教程、文�
 
 | 字段 | 要求 |
 |---|---|
+| `theme` | 可选。封面主题色，默认 `teal`；可选 `ocean` / `violet` / `sunset` / `forest` / `rose`。用户没提就不写或写 `teal` |
 | `title_en` | 可选。产品名/英文主题，尽量 ≤12 字符；纯中文标题可省略 |
 | `title_cn` | 中文主标题，优先 6–10 个汉字；过长时脚本会自动缩小或分两行 |
 | `kicker` | 英文主题 + `·` + 中文体裁，如 `RAG IN PRACTICE · 实战教程` |
@@ -46,7 +48,10 @@ description: 制作高饱和薄荷青绿风格的科技知识库、教程、文�
 
 语义原则：`nodes` 概括四个核心看点，`pills` 概括全文/全书的六个阶段；标签中至少两个使用 `hot` 样式形成节奏，总数不要超过 6。
 
-### 2. 选择图标与配色
+### 2. 选择主题色、图标与配色
+
+- **封面主题色**（`theme`）：默认 `teal` 薄荷青绿，整套背景、文字、卡片、标签、顶部符号都会联动切换，不是只换背景。
+- **卡片图标配色**（`nodes[].theme` / `pills[].theme`）：可选 `teal`、`blue`、`green`、`aqua`、`amber`、`coral`、`sea`、`leaf`，已针对每个封面主题做联动适配。
 
 可用图标 `icon`：
 
@@ -55,6 +60,17 @@ description: 制作高饱和薄荷青绿风格的科技知识库、教程、文�
 可用配色 `theme`：`teal`、`blue`、`green`、`aqua`、`amber`、`coral`、`sea`、`leaf`。
 
 推荐默认：侧卡 `teal / blue / green / aqua`；底部 `amber / teal / coral / aqua / sea / leaf`。图标要贴合语义，例如团队用 `team`、数据库用 `memory`、架构用 `graph`、安全用 `shield`。
+
+主题色速查：
+
+| `theme` | 中文名 | 适用气质 |
+|---|---|---|
+| `teal` | 薄荷青绿（默认） | 通用科技、知识库标准色 |
+| `ocean` | 海洋蓝 | 数据、云原生、基础设施 |
+| `violet` | 星云紫 | AI、模型、前沿技术 |
+| `sunset` | 落日橙 | 发布、增长、运营复盘 |
+| `forest` | 森林绿 | 工程实践、效率、生态 |
+| `rose` | 玫瑰粉 | 产品、设计、创意教程 |
 
 ### 3. 写配置并渲染
 
@@ -100,10 +116,10 @@ description: 制作高饱和薄荷青绿风格的科技知识库、教程、文�
 python "<skill_dir>\scripts\build_cover.py" --config "<config.json>" --out "<output.webp>"
 ```
 
-也可以显式指定字体目录：
+也可以显式指定字体目录或主题色（`--theme` 优先级高于 JSON 里的 `theme`）：
 
 ```powershell
-python "<skill_dir>\scripts\build_cover.py" --config "<config.json>" --out "<output.webp>" --font-dir "<fonts_dir>"
+python "<skill_dir>\scripts\build_cover.py" --config "<config.json>" --out "<output.webp>" --theme ocean --font-dir "<fonts_dir>"
 ```
 
 脚本自动定位 Chrome/Edge，在临时目录渲染，只保留最终 WebP。若找不到浏览器，设置环境变量 `CHROME_PATH`。依赖 Python 3.9+ 与 Pillow。
@@ -127,6 +143,7 @@ python "<skill_dir>\scripts\build_cover.py" --config "<config.json>" --out "<out
 ## 常见调整
 
 - **标题太长**：优先缩短 `title_cn` 到 10 字以内；`title_en` 超过 12 字符时脚本会自动降字号，但建议精简。
+- **用户要求换主题色**：在 JSON 里加 `"theme": "ocean"` 等，或命令行传 `--theme ocean`；用户没指定就保持默认 `teal`，不要主动换色。
 - **纯中文标题**：省略 `title_en`，脚本自动启用单行/双行居中布局。
 - **非 AI 主题**：务必替换 `tech_labels`、`badges`、`micro_tags` 中的 AI 术语，避免出现 LLM/MCP/OTTO 等不相关词。
 - **改风格但保留骨架**：只改 `assets/template.html` 中的颜色变量与图标 SVG；保持 1600×900、标题居中、字号与字体约定。

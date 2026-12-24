@@ -20,7 +20,7 @@ from pathlib import Path
 
 from PIL import Image
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = SKILL_ROOT / "assets" / "template.html"
@@ -53,7 +53,9 @@ ICONS = {
     "terminal": '<rect x="6" y="10" width="52" height="44" rx="9"/><path d="M19 27l9 7-9 7M34 41h12" class="stroke2"/><circle cx="14" cy="18" r="1.8" class="knob"/><circle cx="21" cy="18" r="1.8" class="knob"/><circle cx="28" cy="18" r="1.8" class="knob"/>',
 }
 
-THEMES = ["teal", "blue", "green", "aqua", "amber", "coral", "sea", "leaf"]
+ICON_THEMES = ["teal", "blue", "green", "aqua", "amber", "coral", "sea", "leaf"]
+COVER_THEMES = ["teal", "ocean", "violet", "sunset", "forest", "rose"]
+DEFAULT_THEME = "teal"
 NODE_THEMES = ["teal", "blue", "green", "aqua"]
 PILL_THEMES = ["amber", "teal", "coral", "aqua", "sea", "leaf"]
 
@@ -231,7 +233,7 @@ def build_nodes(nodes) -> str:
         theme = str(item.get("theme", NODE_THEMES[idx])).strip()
         if icon_key not in ICONS:
             raise ValueError(f"未知图标 '{icon_key}'。可用图标: {', '.join(sorted(ICONS))}")
-        if theme not in THEMES:
+        if theme not in ICON_THEMES:
             theme = NODE_THEMES[idx]
         out.append(
             f'<div class="node n{idx + 1} theme-{theme}"><div class="iconWrap">'
@@ -273,7 +275,7 @@ def build_pills(pills) -> str:
         theme = str(item.get("theme", PILL_THEMES[idx % len(PILL_THEMES)])).strip()
         if icon_key not in ICONS:
             raise ValueError(f"未知图标 '{icon_key}'。可用图标: {', '.join(sorted(ICONS))}")
-        if theme not in THEMES:
+        if theme not in ICON_THEMES:
             theme = PILL_THEMES[idx % len(PILL_THEMES)]
         out.append(
             f'<div class="pill theme-{theme}"><div class="iconWrap">'
@@ -289,9 +291,18 @@ def build_pills(pills) -> str:
     return "\n    ".join(out)
 
 
-def render_html(cfg: dict, font_dir: Path = FONT_DIR) -> str:
+def normalize_theme(value) -> str:
+    theme = str(value or DEFAULT_THEME).strip().lower()
+    if theme not in COVER_THEMES:
+        raise ValueError(f"未知主题 '{theme}'。可用主题: {', '.join(COVER_THEMES)}")
+    return theme
+
+
+def render_html(cfg: dict, font_dir: Path = FONT_DIR, theme: str = DEFAULT_THEME) -> str:
     template = TEMPLATE.read_text(encoding="utf-8")
+    theme = normalize_theme(theme)
     body_class, title_block, _ = build_title(cfg)
+    body_class = f"palette-{theme} {body_class}".strip()
     kicker = str(cfg.get("kicker") or DEFAULTS["kicker"]).strip()
     subtitle = str(cfg.get("subtitle") or "").strip()
     kicker_block = f'<div class="kicker">{esc(kicker)}</div>' if kicker else ""
@@ -345,6 +356,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="生成薄荷青绿科技风知识库/文章封面（2560×1440 无损 WebP）")
     parser.add_argument("--config", required=True, help="JSON 配置文件路径")
     parser.add_argument("--out", help="输出 WebP 路径；默认与配置同目录的 cover.webp")
+    parser.add_argument("--theme", choices=COVER_THEMES, help="封面主题色；默认 teal（薄荷青绿），配置里的 theme 字段会被其覆盖")
     parser.add_argument("--font-dir", help="字体目录；默认使用 assets/fonts")
     parser.add_argument("--html-out", help="可选：保存渲染用 HTML 以便调试")
     parser.add_argument("--version", action="version", version=f"mininote-cover-design {__version__}")
@@ -356,13 +368,14 @@ def main() -> int:
         # Allow wrapping the config under a "cover" key.
         cfg = cfg.get("cover", cfg)
 
+    theme = normalize_theme(args.theme or cfg.get("theme"))
     font_dir = Path(args.font_dir).expanduser().resolve() if args.font_dir else FONT_DIR
     check_fonts(font_dir)
 
     out_path = Path(args.out).resolve() if args.out else cfg_path.with_name("cover.webp")
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    html_text = render_html(cfg, font_dir)
+    html_text = render_html(cfg, font_dir, theme)
     if args.html_out:
         Path(args.html_out).resolve().write_text(html_text, encoding="utf-8")
 
@@ -379,7 +392,7 @@ def main() -> int:
         image.save(out_path, "WEBP", lossless=True, quality=100, method=6)
 
     size_mb = out_path.stat().st_size / 1024 / 1024
-    print(f"OK {out_path} ({size_mb:.2f} MB, 2560x1440 无损 WebP)")
+    print(f"OK {out_path} ({size_mb:.2f} MB, 2560x1440 无损 WebP, theme={theme})")
     return 0
 
 

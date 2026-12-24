@@ -6,6 +6,7 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
+| `theme` | `string` | 否 | 封面主题色；默认 `teal`（薄荷青绿），可选 `ocean`、`violet`、`sunset`、`forest`、`rose`。省略时使用默认青绿主题 |
 | `kicker` | `string` | 否 | 标题上方的小眉标，建议格式：`英文主题 · 中文体裁` |
 | `title_en` | `string` | 否 | 英文主标题；与 `title_cn` 至少提供一个。建议 ≤ 12 字符 |
 | `title_cn` | `string` | 否 | 中文主标题；建议 6–10 个汉字，过长会自动缩小或分两行 |
@@ -63,6 +64,31 @@
 }
 ```
 
+## 封面主题色
+
+`theme` 控制整套封面的背景渐变、文字颜色、标签、卡片边框、顶部科技符号与装饰件；侧卡/步骤卡的图标色会随主题自动联动。**优先级：`--theme` 命令行参数 > JSON 中的 `theme` > 默认 `teal`。**
+
+| `theme` | 中文名 | 背景气质 | 适合主题 |
+|---|---|---|---|
+| `teal` | 薄荷青绿（默认） | 高饱和薄荷青绿 + 中心白光 | 通用科技、知识库、标准模板 |
+| `ocean` | 海洋蓝 | 高饱和天蓝/海蓝 + 冰川白光 | 数据、云原生、基础设施 |
+| `violet` | 星云紫 | 电光紫/靛紫 + 淡紫光晕 | AI、模型、前沿技术 |
+| `sunset` | 落日橙 | 珊瑚橙/落日红 + 暖白光晕 | 发布、增长、运营复盘 |
+| `forest` | 森林绿 | 翡翠绿/青草绿 + 清新白光 | 工程实践、效率、生态 |
+| `rose` | 玫瑰粉 | 高饱和玫红/樱花粉 + 柔粉光晕 | 产品、设计、创意教程 |
+
+切换方式：
+
+```json
+{"theme": "ocean", "title_en": "MiniNote", "title_cn": "封面设计技能"}
+```
+
+```bash
+python scripts/build_cover.py --config examples/theme-gallery.json --theme violet --out out/violet.webp
+```
+
+> 注意区分：`theme` 是**整张封面的主题色**；下面 `nodes[].theme` / `pills[].theme` 是**单个图标卡的配色**，两者不是同一套字段。
+
 ## 可用图标
 
 | `icon` | 语义 | `icon` | 语义 |
@@ -79,7 +105,9 @@
 
 图标采用双色线性圆角风格：主色来自 `theme`，点缀色为琥珀橙或珊瑚红。
 
-## 可用配色
+## 卡片图标配色
+
+用于 `nodes[].theme` 与 `pills[].theme`，决定单个图标徽章的主色、点缀色与浅底。每个封面主题都已内置对应的 8 组装色，切换 `theme` 时会自动适配。
 
 | `theme` | 主色倾向 | 适合 |
 |---|---|---|
@@ -98,6 +126,7 @@
 
 ```text
 python scripts/build_cover.py --config <config.json> --out <cover.webp>
+                              [--theme <teal|ocean|violet|sunset|forest|rose>]
                               [--font-dir <fonts_dir>]
                               [--html-out <debug.html>]
                               [--version]
@@ -107,6 +136,7 @@ python scripts/build_cover.py --config <config.json> --out <cover.webp>
 |---|---|
 | `--config` | 必填，JSON 配置文件路径 |
 | `--out` | 输出 WebP 路径；默认与配置同目录的 `cover.webp` |
+| `--theme` | 可选，覆盖配置里的封面主题色；不传时读取 JSON 的 `theme`，仍为空则使用默认 `teal` |
 | `--font-dir` | 可选，字体目录；默认 `assets/fonts` |
 | `--html-out` | 可选，保存渲染用 HTML，便于调试 |
 | `--version` | 打印版本号 |

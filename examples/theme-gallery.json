@@ -1,0 +1,31 @@
+{
+  "kicker": "MININOTE COVER DESIGN · THEME GALLERY",
+  "title_en": "MiniNote",
+  "title_cn": "封面设计技能",
+  "subtitle": "六款主题色 · 一键生成 2K 封面",
+  "tags": [
+    {"text": "多主题色", "style": "hot"},
+    {"text": "科技感", "style": "plain"},
+    {"text": "无损 WebP", "style": "mint"},
+    {"text": "2560×1440", "style": "hot"},
+    {"text": "标题居中", "style": "plain"},
+    {"text": "可定制", "style": "mint"}
+  ],
+  "nodes": [
+    {"label": "六大标签", "icon": "spark", "theme": "teal"},
+    {"label": "双色图标", "icon": "blocks", "theme": "blue"},
+    {"label": "章节步骤", "icon": "flow", "theme": "green"},
+    {"label": "无损出图", "icon": "rocket", "theme": "aqua"}
+  ],
+  "badges": {"left": ["AGENT", "SKILL"], "right": ["2K", "WEBP"]},
+  "micro_tags": {"left": "HTML · CSS · PYTHON", "right": "ONE PROMPT · ONE COVER"},
+  "pills": [
+    {"label": "提供主题", "icon": "book", "theme": "amber"},
+    {"label": "生成配置", "icon": "sliders", "theme": "teal"},
+    {"label": "渲染校验", "icon": "target", "theme": "coral"},
+    {"label": "无损输出", "icon": "rocket", "theme": "aqua"},
+    {"label": "自由替换", "icon": "blocks", "theme": "sea"},
+    {"label": "直接发布", "icon": "spark", "theme": "leaf"}
+  ],
+  "tech_labels": ["HTML", "CSS", "SKILL", "WEBP"]
+}

@@ -6,6 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0b887e.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-157f9d.svg)
+![Themes](https://img.shields.io/badge/Themes-6-7c4dff.svg)
 ![Output](https://img.shields.io/badge/Output-2560×1440%20Lossless%20WebP-0a8d70.svg)
 ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-ffb23c.svg)
 
@@ -19,9 +20,9 @@
 
 **给一个标题，得到一张可以直接发布的 2560×1440 无损 WebP 封面。**
 
-MiniNote Cover Design 把一套固定的「薄荷青绿科技风」视觉规范——高饱和青绿背景、顶部科技装饰带、居中超大标题、关键词标签、两侧知识卡、底部分章步骤卡——沉淀成可配置的 JSON 模板和无头浏览器渲染脚本。
+MiniNote Cover Design 把一套固定的科技风视觉规范——高饱和主题色背景、顶部科技装饰带、居中超大标题、关键词标签、两侧知识卡、底部分章步骤卡——沉淀成可配置的 JSON 模板和无头浏览器渲染脚本。内置 **6 套主题色模板**，用户未指定时默认使用 **薄荷青绿（`teal`）**。
 
-它既可以作为 **Agent Skill** 交给 AI 自动完成「读文章 → 提炼文案 → 选图标配色 → 渲染 → 自检 → 交付」，也可以作为普通 **CLI 工具** 独立运行。
+它既可以作为 **Agent Skill** 交给 AI 自动完成「读文章 → 提炼文案 → 选主题/图标 → 渲染 → 自检 → 交付」，也可以作为普通 **CLI 工具** 独立运行。
 
 ## 效果预览
 
@@ -29,9 +30,31 @@ MiniNote Cover Design 把一套固定的「薄荷青绿科技风」视觉规范�
 
 > 示例配置：[`examples/kimi-k3.2-flash.json`](examples/kimi-k3.2-flash.json)
 
+## 主题色模板
+
+默认模板是 **薄荷青绿 `teal`**，不指定主题时自动使用它。另外内置 5 套完整联动的主题色——背景、文字、标签、卡片、顶部符号和图标配色会一起切换，不是简单换个底色。
+
+| 薄荷青绿 `teal`（默认） | 海洋蓝 `ocean` | 星云紫 `violet` |
+|:---:|:---:|:---:|
+| [![teal](assets/themes/teal.webp)](assets/themes/teal.webp) | [![ocean](assets/themes/ocean.webp)](assets/themes/ocean.webp) | [![violet](assets/themes/violet.webp)](assets/themes/violet.webp) |
+| **落日橙 `sunset`** | **森林绿 `forest`** | **玫瑰粉 `rose`** |
+| [![sunset](assets/themes/sunset.webp)](assets/themes/sunset.webp) | [![forest](assets/themes/forest.webp)](assets/themes/forest.webp) | [![rose](assets/themes/rose.webp)](assets/themes/rose.webp) |
+
+| `theme` | 中文名 | 适合主题 |
+|---|---|---|
+| `teal` | 薄荷青绿（默认） | 通用科技、知识库、标准模板 |
+| `ocean` | 海洋蓝 | 数据、云原生、基础设施 |
+| `violet` | 星云紫 | AI、模型、前沿技术 |
+| `sunset` | 落日橙 | 发布、增长、运营复盘 |
+| `forest` | 森林绿 | 工程实践、效率、生态 |
+| `rose` | 玫瑰粉 | 产品、设计、创意教程 |
+
+切换主题只需在配置里写 `"theme": "ocean"`，或在命令行追加 `--theme ocean`；两者都不提供时保持默认 `teal`。
+
 ## 特性
 
-- **统一的系列感**：所有封面共享同一套背景、网格、顶部科技符号、卡片与步骤条骨架，适合专栏、知识库、教程系列长期使用。
+- **6 套主题色模板**：`teal`、`ocean`、`violet`、`sunset`、`forest`、`rose`，默认薄荷青绿。
+- **统一的系列感**：主题色切换时背景、文字、标签、卡片、顶部符号和图标联动变化，适合专栏、知识库、教程系列长期使用。
 - **标题永远居中且足够大**：中英文混排自动计算字号；中文标题过长时自动拆成两行，避免缩小到看不清。
 - **真正的无损输出**：设计稿 1600×900，按 1.6x 渲染为 **2560×1440**，使用 `lossless=True, quality=100, method=6` 编码 WebP，保证字体与线条边缘清晰。
 - **JSON 驱动，改字不改版**：标题、标签、侧卡、章节步骤、徽章文案全部写在 JSON 配置里，无需改 HTML。
@@ -74,6 +97,15 @@ pip install -r requirements.txt
 python scripts/build_cover.py \
   --config examples/kimi-k3.2-flash.json \
   --out out/kimi-k3.2-flash.webp
+```
+
+切换主题色（不传 `--theme` 时使用配置里的 `theme`，仍为空则默认 `teal` 薄荷青绿）：
+
+```bash
+python scripts/build_cover.py \
+  --config examples/theme-gallery.json \
+  --theme ocean \
+  --out out/ocean.webp
 ```
 
 指定字体目录：
@@ -139,6 +171,7 @@ OK .../out/kimi-k3.2-flash.webp (1.66 MB, 2560x1440 无损 WebP)
 
 | 字段 | 作用 | 建议 |
 |---|---|---|
+| `theme` | 封面主题色，默认 `teal` | 可选 `teal` / `ocean` / `violet` / `sunset` / `forest` / `rose` |
 | `kicker` | 标题上方眉标 | `英文主题 · 中文体裁` |
 | `title_en` | 英文主标题 | ≤ 12 字符 |
 | `title_cn` | 中文主标题 | 6–10 字 |
@@ -150,15 +183,17 @@ OK .../out/kimi-k3.2-flash.webp (1.66 MB, 2560x1440 无损 WebP)
 | `pills` | 底部 5–6 张步骤卡 | 4–5 字，按阅读顺序排列 |
 | `tech_labels` | 顶部 4 个科技标签 | 芯片、节点、接口、存储 |
 
-完整字段、图标库和配色表见 [`docs/configuration.md`](docs/configuration.md)。
+完整字段、主题色表、图标库和卡片配色见 [`docs/configuration.md`](docs/configuration.md)。
 
 ### 可用图标
 
 `team` · `memory` · `graph` · `api` · `compass` · `play` · `sliders` · `blocks` · `chip` · `code` · `book` · `layers` · `shield` · `flow` · `spark` · `target` · `rocket` · `terminal`
 
-### 可用配色
+### 可用卡片配色
 
 `teal` · `blue` · `green` · `aqua` · `amber` · `coral` · `sea` · `leaf`
+
+> 这些是单张图标卡的配色（`nodes[].theme` / `pills[].theme`）；整张封面的主题色用顶层 `theme` 字段。每个封面主题都会自动适配这 8 组卡片配色。
 
 ## 作为 Agent Skill 使用
 
@@ -188,8 +223,9 @@ Agent 会读取 `SKILL.md`，提炼标题、标签、四张侧卡和六个章节
 
 ## 设计规范
 
+- 主题色：默认 `teal`（薄荷青绿），可选 `ocean`、`violet`、`sunset`、`forest`、`rose`。
 - 画布：1600×900 设计稿，1.6x 渲染为 2560×1440。
-- 背景：高饱和薄荷青绿渐变 + 深青绿四周晕染 + 中心柔白光晕 + 42px 网格与电路线。
+- 背景：高饱和主题色渐变 + 四周深色晕染 + 中心柔白光晕 + 42px 网格与电路线。
 - 顶部：芯片、节点图、4 个 JetBrains Mono 胶囊标签、数据库、齿轮，以及 `01 / 10`、`</>`、`{ }`、`0101`。
 - 中央：kicker → 6 个标签 → 超大主标题 → 副标题，全部水平居中。
 - 两侧：4 张圆角知识卡，双色图标徽章 + 方正粗圆大字。
@@ -210,17 +246,19 @@ mininote-cover-design/
 ├── CONTRIBUTING.md            # 贡献指南
 ├── requirements.txt           # Python 依赖
 ├── assets/
-│   ├── poster.webp            # 技能宣传海报
-│   ├── template.html          # 1600×900 封面模板
+│   ├── poster.webp            # 技能宣传海报（默认青绿主题）
+│   ├── template.html          # 1600×900 封面模板与 6 套主题 CSS 变量
+│   ├── themes/                # 6 套主题色示例（2560×1440 无损 WebP）
 │   └── fonts/
 │       ├── README.md          # 字体获取与授权说明
 │       ├── JetBrainsMono-Bold.ttf
 │       └── JetBrainsMono-OFL.txt
 ├── docs/
-│   ├── configuration.md       # 配置字段、图标与配色
+│   ├── configuration.md       # 配置字段、主题色、图标与配色
 │   └── design-spec.md         # 视觉规范与质量检查
 ├── examples/
 │   ├── skill-poster.json
+│   ├── theme-gallery.json     # 六套主题色共用配置
 │   ├── kimi-k3.2-flash.json
 │   └── kimi-k3.2-flash.webp
 └── scripts/
@@ -240,6 +278,10 @@ $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 **提示缺少字体怎么办？**
 
 脚本会列出缺少的字体文件。按 [`assets/fonts/README.md`](assets/fonts/README.md) 准备字体，或者用 `--font-dir` 指向已有字体目录。
+
+**怎么换主题色？**
+
+在配置里加 `"theme": "ocean"`，或命令行传 `--theme ocean`。可用：`teal`（默认）、`ocean`、`violet`、`sunset`、`forest`、`rose`。不指定时保持默认薄荷青绿。
 
 **标题太长怎么办？**
 
