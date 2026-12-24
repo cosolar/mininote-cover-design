@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Compile renderer
+        run: python -m py_compile scripts/build_cover.py
+      - name: Validate example configs
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path("examples").glob("*.json")):
+              data = json.loads(path.read_text(encoding="utf-8"))
+              assert isinstance(data, dict), path
+              print("OK", path)
+          PY
+      - name: Verify example output
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          p = Path("examples/kimi-k3.2-flash.webp")
+          im = Image.open(p)
+          assert im.format == "WEBP", im.format
+          assert im.size == (2560, 1440), im.size
+          print("OK", p, im.size)
+          PY

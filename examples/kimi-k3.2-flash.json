@@ -1,0 +1,31 @@
+{
+  "kicker": "KIMI K3.2 FLASH · 模型解读",
+  "title_en": "Kimi K3.2",
+  "title_cn": "首款 Flash 模型",
+  "subtitle": "1M 上下文，2 元 / 百万 token",
+  "tags": [
+    {"text": "1M 上下文", "style": "hot"},
+    {"text": "2 元输入", "style": "plain"},
+    {"text": "缓存 2%", "style": "mint"},
+    {"text": "Agentic", "style": "hot"},
+    {"text": "多模态", "style": "plain"},
+    {"text": "Pro 分工", "style": "mint"}
+  ],
+  "nodes": [
+    {"label": "百万上下文", "icon": "layers", "theme": "teal"},
+    {"label": "缓存超低价", "icon": "memory", "theme": "blue"},
+    {"label": "高频执行者", "icon": "rocket", "theme": "green"},
+    {"label": "多模态输入", "icon": "spark", "theme": "aqua"}
+  ],
+  "badges": {"left": ["KIMI", "FLASH"], "right": ["1M", "CTX"]},
+  "micro_tags": {"left": "2 元 / 百万 TOKEN", "right": "CACHE · 0.04"},
+  "pills": [
+    {"label": "模型定位", "icon": "compass", "theme": "amber"},
+    {"label": "家族演进", "icon": "layers", "theme": "teal"},
+    {"label": "基准成绩", "icon": "target", "theme": "coral"},
+    {"label": "定价与缓存", "icon": "memory", "theme": "aqua"},
+    {"label": "日常场景", "icon": "blocks", "theme": "sea"},
+    {"label": "限制与选型", "icon": "shield", "theme": "leaf"}
+  ],
+  "tech_labels": ["KIMI", "1M CTX", "AGENT", "CACHE"]
+}
