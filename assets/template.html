@@ -3,12 +3,10 @@
 <head>
 <meta charset="utf-8">
 <style>
-@font-face { font-family:'FZCuYuan'; src:url('__FONT_DIR__/FZCuYuan-M03S.otf') format('opentype'); font-weight:400 900; }
-@font-face { font-family:'JetBrains Mono'; src:url('__FONT_DIR__/JetBrainsMono-Bold.ttf') format('truetype'); font-weight:700; }
-@font-face { font-family:'Faceted Silken Display'; src:url('__FONT_DIR__/FacetedSilkenDisplay.ttf') format('truetype'); font-weight:400 900; }
+@font-face { font-family:'WenYuan Rounded SC'; src:url('__FONT_DIR__/WenYuanRoundedSC-Bold.ttf') format('truetype'); font-weight:400 900; }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1600px;height:900px;overflow:hidden}
-body{font-family:'FZCuYuan','Microsoft YaHei',sans-serif;color:var(--ink);background:var(--bg-base,#72dfd1)}
+body{font-family:'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif;color:var(--ink);background:var(--bg-base,#72dfd1)}
 
 /* ---------- Cover color palettes (default: teal) ---------- */
 .palette-teal{
@@ -269,11 +267,11 @@ body{font-family:'FZCuYuan','Microsoft YaHei',sans-serif;color:var(--ink);backgr
 .cover{position:relative;width:1600px;height:900px;overflow:hidden;background:var(--cover-bg)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.45))}
 .circuit{position:absolute;inset:0}
-.kicker{display:inline-flex;align-items:center;gap:14px;-webkit-text-stroke:.35px currentColor;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;letter-spacing:2.6px;color:var(--ink-2);text-shadow:0 1px 0 var(--kicker-hi,rgba(255,255,255,.55))}
+.kicker{display:inline-flex;align-items:center;gap:14px;-webkit-text-stroke:.35px currentColor;font-family:'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif;font-weight:700;font-size:16px;letter-spacing:2.6px;color:var(--ink-2);text-shadow:0 1px 0 var(--kicker-hi,rgba(255,255,255,.55))}
 .kicker:before,.kicker:after{content:'';width:46px;height:2px;border-radius:99px;background:linear-gradient(90deg,rgba(7,94,87,0),var(--line-strong))}
 .kicker:after{transform:scaleX(-1)}
 .tags{margin-top:14px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px}
-.tag{display:inline-flex;align-items:center;gap:6px;padding:9px 14px 10px;border-radius:999px;font-family:'FZCuYuan','Microsoft YaHei',sans-serif;font-size:22px;font-weight:900;line-height:1;letter-spacing:.2px;color:var(--ink);background:var(--tag-bg);border:2px solid var(--tag-border);box-shadow:0 8px 18px var(--tag-shadow),0 1px 0 var(--sheen,rgba(255,255,255,.8)) inset;white-space:nowrap;-webkit-text-stroke:.6px currentColor;paint-order:stroke fill}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:9px 14px 10px;border-radius:999px;font-family:'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif;font-size:22px;font-weight:900;line-height:1;letter-spacing:.2px;color:var(--ink);background:var(--tag-bg);border:2px solid var(--tag-border);box-shadow:0 8px 18px var(--tag-shadow),0 1px 0 var(--sheen,rgba(255,255,255,.8)) inset;white-space:nowrap;-webkit-text-stroke:.6px currentColor;paint-order:stroke fill}
 .tag i{display:block;width:8px;height:8px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 4px var(--dot-ring);flex:0 0 8px}
 .tag.hot{background:var(--hot-bg);color:#fff;border-color:rgba(255,255,255,.8);box-shadow:0 10px 22px var(--hot-shadow)}
 .tag.hot i{background:var(--hot-dot);box-shadow:0 0 0 4px var(--hot-dot-ring)}
@@ -286,9 +284,9 @@ body{font-family:'FZCuYuan','Microsoft YaHei',sans-serif;color:var(--ink);backgr
 .tag:nth-child(6){transform:rotate(1.6deg)}
 .toptech{position:absolute;top:0;left:0;width:1600px;height:190px;z-index:2;pointer-events:none}
 .hero{position:absolute;left:50%;top:207px;transform:translateX(-50%);width:1040px;text-align:center;z-index:4}
-.title{margin-top:24px;font-family:'FZCuYuan','Microsoft YaHei',sans-serif;font-weight:900;color:var(--ink);-webkit-text-stroke:2.6px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--title-hi,rgba(255,255,255,.75)),0 8px 24px var(--title-glow,rgba(255,255,255,.55))}
+.title{margin-top:24px;font-family:'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif;font-weight:900;color:var(--ink);-webkit-text-stroke:2.6px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--title-hi,rgba(255,255,255,.75)),0 8px 24px var(--title-glow,rgba(255,255,255,.55))}
 .title .en{display:block;font-size:156px;line-height:.98;letter-spacing:1px;white-space:nowrap}
-.title .cn{display:block;margin-top:8px;font-family:'Faceted Silken Display','FZCuYuan',sans-serif;font-size:126px;line-height:1.06;letter-spacing:2px;white-space:nowrap;-webkit-text-stroke:2.9px var(--ink)}
+.title .cn{display:block;margin-top:8px;font-family:'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif;font-size:126px;line-height:1.06;letter-spacing:2px;white-space:nowrap;-webkit-text-stroke:2.9px var(--ink)}
 .title.en-long .en{font-size:132px}
 .title.en-xlong .en{font-size:112px}
 .title.cn-long .cn{font-size:112px}
@@ -306,7 +304,7 @@ body{font-family:'FZCuYuan','Microsoft YaHei',sans-serif;color:var(--ink);backgr
 .en-only .title .en{font-size:168px}
 .en-only .title.en-long .en{font-size:140px}
 .en-only .title.en-xlong .en{font-size:118px}
-.subtitle{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px;font-family:'FZCuYuan','Microsoft YaHei',sans-serif;font-size:44px;font-weight:900;color:var(--ink-2);letter-spacing:1px;-webkit-text-stroke:.85px currentColor;paint-order:stroke fill}
+.subtitle{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px;font-family:'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif;font-size:44px;font-weight:900;color:var(--ink-2);letter-spacing:1px;-webkit-text-stroke:.85px currentColor;paint-order:stroke fill}
 .subtitle:before,.subtitle:after{content:'';width:56px;height:3px;border-radius:99px;background:linear-gradient(90deg,rgba(7,159,147,0),var(--sub-line))}
 .subtitle:after{transform:scaleX(-1)}
 .visual{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -393,20 +391,20 @@ body{font-family:'FZCuYuan','Microsoft YaHei',sans-serif;color:var(--ink);backgr
 .iconWrap .stroke2{stroke:var(--acc,#ffb23c)}
 .iconWrap .fill2{fill:var(--acc,#ffb23c);stroke:var(--acc,#ffb23c)}
 .iconWrap .knob{fill:var(--acc,#ffb23c);stroke:#fff;stroke-width:2.2}
-.node span{font-family:'FZCuYuan','Microsoft YaHei',sans-serif;font-size:32px;font-weight:900;line-height:1;letter-spacing:.4px;-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}
+.node span{font-family:'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif;font-size:32px;font-weight:900;line-height:1;letter-spacing:.4px;-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}
 .n1{left:40px;top:202px;width:300px;height:184px;transform:rotate(-1.8deg)}
 .n2{left:48px;top:410px;width:270px;height:176px;transform:rotate(1.5deg)}
 .n3{right:40px;top:198px;width:300px;height:186px;transform:rotate(1.6deg)}
 .n4{right:48px;top:408px;width:270px;height:176px;transform:rotate(-1.4deg)}
-.badge{position:absolute;right:310px;top:294px;width:84px;height:84px;border-radius:50%;background:var(--badge-bg);border:4px solid rgba(255,255,255,.78);box-shadow:0 12px 24px var(--badge-shadow);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'FZCuYuan',sans-serif;font-size:13px;font-weight:900;line-height:1.25;letter-spacing:.4px;-webkit-text-stroke:.4px currentColor}
+.badge{position:absolute;right:310px;top:294px;width:84px;height:84px;border-radius:50%;background:var(--badge-bg);border:4px solid rgba(255,255,255,.78);box-shadow:0 12px 24px var(--badge-shadow);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif;font-size:13px;font-weight:900;line-height:1.25;letter-spacing:.4px;-webkit-text-stroke:.4px currentColor}
 .badge.left{left:308px;right:auto;top:304px;background:var(--badge-left-bg);color:var(--ink);border-color:var(--badge-left-border)}
-.small-tag{position:absolute;left:82px;top:604px;padding:8px 17px;border-radius:999px;border:2px dashed var(--dash-border);background:var(--small-tag-bg);-webkit-text-stroke:.4px currentColor;font-family:'FZCuYuan',sans-serif;font-weight:900;font-size:15px;color:var(--ink-2);letter-spacing:.8px;transform:rotate(-1.5deg)}
+.small-tag{position:absolute;left:82px;top:604px;padding:8px 17px;border-radius:999px;border:2px dashed var(--dash-border);background:var(--small-tag-bg);-webkit-text-stroke:.4px currentColor;font-family:'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif;font-weight:900;font-size:15px;color:var(--ink-2);letter-spacing:.8px;transform:rotate(-1.5deg)}
 .small-tag.right{left:auto;right:82px;top:602px;transform:rotate(1.5deg)}
 .bottom{position:absolute;left:48px;right:48px;bottom:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:5}
 .pill{flex:1;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:24px;background:var(--pill-bg);border:2.6px solid var(--c,#20afa1);box-shadow:0 14px 26px var(--card-shadow),0 1px 0 var(--sheen,rgba(255,255,255,.78)) inset;color:var(--ink);white-space:nowrap}
 .pill .iconWrap{width:64px;height:64px;border-radius:19px;border-width:2px;box-shadow:0 6px 13px var(--icon-shadow),inset 0 2px 0 var(--icon-sheen,rgba(255,255,255,.9))}
 .pill .iconWrap svg{width:42px;height:42px;stroke-width:3.4}
-.pill span{font-family:'FZCuYuan','Microsoft YaHei',sans-serif;font-size:29px;font-weight:900;line-height:1;letter-spacing:.4px;-webkit-text-stroke:.65px currentColor;paint-order:stroke fill}
+.pill span{font-family:'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif;font-size:29px;font-weight:900;line-height:1;letter-spacing:.4px;-webkit-text-stroke:.65px currentColor;paint-order:stroke fill}
 .arrow{width:28px;height:30px;flex:0 0 28px;color:var(--arrow)}
 .arrow svg{width:28px;height:30px;display:block}
 </style>
@@ -446,7 +444,7 @@ body{font-family:'FZCuYuan','Microsoft YaHei',sans-serif;color:var(--ink);backgr
       <rect x="113" y="71" width="32" height="32" rx="7" stroke="var(--line-ink)" stroke-width="3"/>
       <path d="M121 62v9M129 62v9M137 62v9M121 87v9M129 87v9M137 87v9M104 79h9M104 87h9M104 95h9M145 79h9M145 87h9M145 95h9" stroke="var(--line-ink)" stroke-width="2.8" stroke-linecap="round"/>
       <rect x="244" y="51" width="82" height="38" rx="19" fill="var(--panel-bg)" stroke="var(--line-dark)" stroke-width="2.4"/>
-      <text x="285" y="77" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" letter-spacing="1.4" fill="var(--ink-2)">__TECH_CHIP__</text>
+      <text x="285" y="77" text-anchor="middle" font-family="'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" letter-spacing="1.4" fill="var(--ink-2)">__TECH_CHIP__</text>
     </g>
     <g opacity=".78">
       <rect x="764" y="38" width="72" height="72" rx="20" fill="var(--panel-bg)" stroke="var(--line-dark)" stroke-width="2.8"/>
@@ -455,16 +453,16 @@ body{font-family:'FZCuYuan','Microsoft YaHei',sans-serif;color:var(--ink);backgr
       <circle cx="816" cy="56" r="6" fill="var(--panel-bg-2)" stroke="var(--line-ink)" stroke-width="2.2"/>
       <circle cx="805" cy="88" r="6" fill="var(--panel-bg-2)" stroke="var(--line-ink)" stroke-width="2.2"/>
       <rect x="520" y="52" width="102" height="38" rx="19" fill="var(--panel-bg)" stroke="var(--line-dark)" stroke-width="2.4"/>
-      <text x="571" y="78" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-2)">__TECH_NODE__</text>
+      <text x="571" y="78" text-anchor="middle" font-family="'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-2)">__TECH_NODE__</text>
       <rect x="974" y="50" width="82" height="38" rx="19" fill="var(--panel-bg)" stroke="var(--line-dark)" stroke-width="2.4"/>
-      <text x="1015" y="76" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-2)">__TECH_API__</text>
+      <text x="1015" y="76" text-anchor="middle" font-family="'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-2)">__TECH_API__</text>
     </g>
     <g opacity=".74">
       <rect x="1190" y="52" width="66" height="66" rx="18" fill="var(--panel-bg)" stroke="var(--line-dark)" stroke-width="2.6"/>
       <ellipse cx="1223" cy="72" rx="18" ry="7" stroke="var(--line-ink)" stroke-width="2.8"/>
       <path d="M1205 72v8c0 4 8 7 18 7s18-3 18-7v-8M1205 80v8c0 4 8 7 18 7s18-3 18-7v-8" stroke="var(--line-ink)" stroke-width="2.8" stroke-linecap="round"/>
       <rect x="1304" y="67" width="84" height="38" rx="19" fill="var(--panel-bg)" stroke="var(--line-dark)" stroke-width="2.4"/>
-      <text x="1346" y="93" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="14.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-2)">__TECH_STORE__</text>
+      <text x="1346" y="93" text-anchor="middle" font-family="'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-2)">__TECH_STORE__</text>
       <rect x="1448" y="48" width="66" height="66" rx="18" fill="var(--panel-bg)" stroke="var(--line-dark)" stroke-width="2.6"/>
       <circle cx="1481" cy="81" r="13" stroke="var(--line-ink)" stroke-width="3"/>
       <circle cx="1481" cy="81" r="5" stroke="var(--line-ink)" stroke-width="2.6"/>
@@ -474,7 +472,7 @@ body{font-family:'FZCuYuan','Microsoft YaHei',sans-serif;color:var(--ink);backgr
       <path d="M300 42v20M290 52h20"/><path d="M1118 40v20M1108 50h20"/><path d="M604 136v22M593 147h22"/><path d="M988 136v22M977 147h22"/>
       <path d="M454 112l12 12-12 12-12-12z"/><path d="M1138 108l12 12-12 12-12-12z"/>
     </g>
-    <g font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="var(--ink-2)" opacity=".55" letter-spacing="1.2">
+    <g font-family="'WenYuan Rounded SC','YouYuan','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="var(--ink-2)" opacity=".55" letter-spacing="1.2">
       <text x="70" y="164">01 / 10</text><text x="430" y="164">&lt;/&gt;</text><text x="1094" y="164">{ }</text><text x="1488" y="164">0101</text>
     </g>
   </svg>

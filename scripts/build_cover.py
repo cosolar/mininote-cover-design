@@ -16,20 +16,19 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from PIL import Image
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = SKILL_ROOT / "assets" / "template.html"
 FONT_DIR = SKILL_ROOT / "assets" / "fonts"
 
 FONT_SPECS = {
-    "FZCuYuan-M03S.otf": "方正粗圆简体（商业字体，请通过方正字库官方渠道获取授权）",
-    "FacetedSilkenDisplay.ttf": "Faceted Silken Display（Mixfont 免费商用 AI 中文字体）",
-    "JetBrainsMono-Bold.ttf": "JetBrains Mono Bold（SIL OFL 1.1，仓库已内置）",
+    "WenYuanRoundedSC-Bold.ttf": "文渊圆体 WenYuan Rounded SC Bold（SIL OFL 1.1，中西文统一字体）",
 }
 
 ICONS = {
@@ -100,10 +99,23 @@ def two_line(value, fallback: str = "") -> str:
     return "<br>".join(lines)
 
 
-def check_fonts(font_dir: Path) -> None:
+def check_fonts(font_dir: Path) -> list[str]:
+    """Return missing font names; fall back to Windows rounded fonts when available."""
     missing = [name for name in FONT_SPECS if not (font_dir / name).is_file()]
     if not missing:
-        return
+        return []
+    fallback = Path(r"C:\Windows\Fonts\SIMYOU.TTF")
+    if sys.platform == "win32" and fallback.is_file():
+        print(
+            "WARN: 未找到 "
+            + ", ".join(missing)
+            + "；本次使用系统字体 YouYuan / Microsoft YaHei 占位渲染。"
+            + "如需按设计规范渲染，请按 assets/fonts/README.md 安装字体到 "
+            + str(font_dir)
+            + " 或用 --font-dir 指定。",
+            file=sys.stderr,
+        )
+        return missing
     lines = [f"缺少 {len(missing)} 个必需字体文件："]
     for name in missing:
         lines.append(f"  - {name}：{FONT_SPECS[name]}")
@@ -332,7 +344,8 @@ def render_html(cfg: dict, font_dir: Path = FONT_DIR, theme: str = DEFAULT_THEME
 
 
 def run_chrome(chrome: str, html_path: Path, png_path: Path) -> None:
-    with tempfile.TemporaryDirectory(prefix="cover-chrome-") as profile:
+    profile = tempfile.mkdtemp(prefix="cover-chrome-")
+    try:
         cmd = [
             chrome,
             "--headless=new",
@@ -348,8 +361,22 @@ def run_chrome(chrome: str, html_path: Path, png_path: Path) -> None:
             html_path.resolve().as_uri(),
         ]
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-        if result.returncode != 0 or not png_path.exists():
-            raise RuntimeError(f"Chrome 渲染失败: {result.stderr[-500:] or result.stdout[-500:]}")
+        # On Windows chrome.exe may return before the headless child finishes writing the screenshot.
+        deadline = time.monotonic() + 60
+        while not png_path.exists() and time.monotonic() < deadline:
+            time.sleep(0.2)
+        if not png_path.exists() or png_path.stat().st_size == 0:
+            raise RuntimeError(f"Chrome 渲染失败: {result.stderr[-500:] or result.stdout[-500:] or '未生成截图'}")
+    finally:
+        # The detached headless child may still hold files in the profile briefly on Windows.
+        for _ in range(6):
+            try:
+                shutil.rmtree(profile)
+                break
+            except OSError:
+                time.sleep(0.3)
+        else:
+            shutil.rmtree(profile, ignore_errors=True)
 
 
 def main() -> int:

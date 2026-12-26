@@ -16,6 +16,6 @@ Thumbs.db
 *.local.json
 .env
 
-# Fonts that must not be redistributed (see assets/fonts/README.md)
-assets/fonts/FZCuYuan-M03S.otf
-assets/fonts/FacetedSilkenDisplay.ttf
+# Font binaries are not distributed with this repo (see assets/fonts/README.md).
+assets/fonts/*.ttf
+assets/fonts/*.otf

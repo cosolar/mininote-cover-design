@@ -1,33 +1,56 @@
-# 字体说明
+# 字体安装说明（Agent Skills）
 
-封面默认使用以下三款字体。为避免侵犯字体版权，**仓库不内置方正粗圆和 Faceted Silken Display 的字体文件**，请按需自行获取并放到本目录。
+本技能**所有文字统一使用文渊圆体（文源圆体）Bold** `WenYuanRoundedSC-Bold.ttf`（WenYuan Rounded SC，中西文全覆盖，SIL OFL 1.1 免费商用）。字体文件**不随仓库分发**，首次使用请按下面步骤安装一次。
 
-| 文件名 | 字体 | 用途 | 获取方式 / 授权 |
-|---|---|---|---|
-| `FZCuYuan-M03S.otf` | 方正粗圆简体 | 英文主标题、标签、副标题、卡片等全部周围文字 | 商业字体，请通过[方正字库官网](https://www.foundertype.com/)获取正式授权后使用，**不要将字体文件提交到本仓库** |
-| `FacetedSilkenDisplay.ttf` | Faceted Silken Display | 中文主标题 | Mixfont 发布的 AI 中文字体，作者声明个人与企业均可免费商用。来源：[Mixfont 说明](https://www.mixfont.com/blog/what-it-takes-to-generate-a-chinese-font) / [猫啃网下载页](https://www.maoken.com/freefonts/63027.html)。不得用于 AI 训练或开发同类竞争性服务，其他条件以原作者条款为准 |
-| `JetBrainsMono-Bold.ttf` | JetBrains Mono Bold | 顶部科技符号 | 已随仓库内置，遵循 SIL Open Font License 1.1，见 `JetBrainsMono-OFL.txt` |
+## 1. 获取并安装字体
 
-## 放置位置
+官方来源：[takushun-wu/WenYuanFonts](https://github.com/takushun-wu/WenYuanFonts)（v1.000 起「文源圆体」更名为「文渊圆体」）。
 
-```
-assets/fonts/
-├── FZCuYuan-M03S.otf
-├── FacetedSilkenDisplay.ttf
-├── JetBrainsMono-Bold.ttf
-└── JetBrainsMono-OFL.txt
-```
+下载 `ttf/WenYuanRoundedSC-Bold.ttf`（约 18 MB）与授权文件 `LICENSE.md`，放进技能的 `assets/fonts/` 目录，保持文件名一致。
 
-文件名请保持一致。如果字体放在其他目录，可以在运行时指定：
+**macOS / Linux / Git Bash**
 
 ```bash
-python scripts/build_cover.py --config examples/skill-poster.json --out out/poster.webp --font-dir /path/to/fonts
+SKILL_DIR="$HOME/.workbuddy/skills/mininote-cover-design"   # 改为你的技能安装目录
+curl -fL -o "$SKILL_DIR/assets/fonts/WenYuanRoundedSC-Bold.ttf" \
+  "https://cdn.jsdelivr.net/gh/takushun-wu/WenYuanFonts@main/ttf/WenYuanRoundedSC-Bold.ttf"
+curl -fL -o "$SKILL_DIR/assets/fonts/OFL-WenYuanRounded.txt" \
+  "https://cdn.jsdelivr.net/gh/takushun-wu/WenYuanFonts@main/LICENSE.md"
 ```
 
-## 为什么字体不直接开源？
+**Windows PowerShell**
 
-代码和模板采用 MIT 许可证，但字体文件有各自独立的授权条款。方正粗圆是商业字体，不允许随仓库公开分发；Faceted Silken Display 虽可免费商用，但其条款也不等同于 MIT。仓库只保留下载说明，不放字体二进制文件。
+```powershell
+$skillDir = "$env:USERPROFILE\.workbuddy\skills\mininote-cover-design"
+Invoke-WebRequest -Uri "https://cdn.jsdelivr.net/gh/takushun-wu/WenYuanFonts@main/ttf/WenYuanRoundedSC-Bold.ttf" -OutFile "$skillDir\assets\fonts\WenYuanRoundedSC-Bold.ttf"
+Invoke-WebRequest -Uri "https://cdn.jsdelivr.net/gh/takushun-wu/WenYuanFonts@main/LICENSE.md" -OutFile "$skillDir\assets\fonts\OFL-WenYuanRounded.txt"
+```
 
-## 生成图片的授权
+也可以手动从官方仓库 `ttf/` 目录下载后放入 `assets/fonts/`；或放在任意目录，运行时用 `--font-dir` 指定。
 
-你使用本工具生成的封面图片归你所有；但图片中使用的字形仍受对应字体授权约束。若用于商业发布，请确认你已取得方正粗圆的相应商用授权。
+## 2. 安装后的目录结构
+
+```text
+assets/fonts/
+├── README.md                  # 本安装说明
+├── WenYuanRoundedSC-Bold.ttf  # 需自行安装（被 .gitignore 忽略）
+└── OFL-WenYuanRounded.txt     # SIL OFL 1.1 授权文件
+```
+
+## 3. 验证安装
+
+```bash
+python scripts/build_cover.py --config examples/skill-poster.json --out out/poster.webp
+```
+
+输出 `OK ... (2560x1440 无损 WebP)`，且没有 `WARN: 未找到 WenYuanRoundedSC-Bold.ttf` 告警，即表示字体已正确安装。未安装时脚本会短暂使用系统 YouYuan / Microsoft YaHei 占位渲染，字形与设计规范不一致。
+
+## 4. 给 Agent 的安装提示
+
+用户可直接对 Agent 说：「帮我安装 `mininote-cover-design` 技能，并按 `assets/fonts/README.md` 装好文渊圆体字体」。
+
+Agent 安装本技能（例如 `git clone` 到 `~/.workbuddy/skills/mininote-cover-design`）后，应先检查 `assets/fonts/WenYuanRoundedSC-Bold.ttf` 是否存在；若不存在，按上面第 1 步下载安装，再开始生成封面。**不要把字体二进制文件提交到本仓库**（`.gitignore` 已忽略 `*.ttf` / `*.otf`）。
+
+## 5. 授权说明
+
+字体采用 [SIL Open Font License 1.1](https://github.com/takushun-wu/WenYuanFonts/blob/main/LICENSE.md)，可免费用于个人与商业项目；仓库的代码、HTML 模板与文档采用 MIT License，见根目录 `LICENSE`。生成的封面图片归你所有，字形使用仍遵循 SIL OFL 1.1 条款。

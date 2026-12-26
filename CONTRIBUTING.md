@@ -10,7 +10,7 @@ cd mininote-cover-design
 pip install -r requirements.txt
 ```
 
-按 [`assets/fonts/README.md`](assets/fonts/README.md) 准备字体后，运行示例验证环境：
+按 [`assets/fonts/README.md`](assets/fonts/README.md) 安装文渊圆体字体后，运行示例验证环境：
 
 ```bash
 python scripts/build_cover.py --config examples/skill-poster.json --out out/poster.webp
@@ -21,7 +21,7 @@ python scripts/build_cover.py --config examples/skill-poster.json --out out/post
 - 脚本能正常执行：`python -m py_compile scripts/build_cover.py`
 - 示例配置是合法 JSON；
 - 改动模板后至少渲染一张示例，并按 [`docs/design-spec.md`](docs/design-spec.md) 的质量清单检查；
-- 不在仓库中提交 `FZCuYuan-M03S.otf`、`FacetedSilkenDisplay.ttf` 等非 MIT 授权的字体文件；
+- 不提交任何字体二进制文件（`*.ttf` / `*.otf`），字体安装由 `assets/fonts/README.md` 指引；
 - 新增图标或配色时同步更新 `docs/configuration.md` 与 `SKILL.md`。
 
 ## 提交信息

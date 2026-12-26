@@ -71,18 +71,11 @@ cd mininote-cover-design
 pip install -r requirements.txt
 ```
 
-### Prepare fonts
+### Install the font
 
-For copyright reasons, the repository **does not bundle** these two fonts:
+All text uses **WenYuan Rounded SC Bold** (`WenYuanRoundedSC-Bold.ttf`, 文渊圆体 / 文源圆体), covering both Latin and Chinese glyphs under the SIL Open Font License 1.1 (free for personal and commercial use). Font binaries are **not** distributed in this repo; follow [`assets/fonts/README.md`](assets/fonts/README.md) to download it once into `assets/fonts/`. Agents installing this skill can follow the same guide.
 
-| File | Font | How to get it |
-|---|---|---|
-| `FZCuYuan-M03S.otf` | FounderType FZCuYuan (方正粗圆简体) | Obtain a license via [FounderType](https://www.foundertype.com/) |
-| `FacetedSilkenDisplay.ttf` | Faceted Silken Display | [Mixfont notes](https://www.mixfont.com/blog/what-it-takes-to-generate-a-chinese-font) / [Maoken page](https://www.maoken.com/freefonts/63027.html) (free for personal and commercial use per author) |
-
-Place them in `assets/fonts/` with the exact filenames, or point to any folder with `--font-dir`. JetBrains Mono Bold is bundled under the SIL Open Font License 1.1.
-
-See [`assets/fonts/README.md`](assets/fonts/README.md) for details.
+The font can also live in any folder and be passed via `--font-dir`.
 
 ### Render a cover
 
@@ -136,7 +129,9 @@ Themes: `teal` · `blue` · `green` · `aqua` · `amber` · `coral` · `sea` · 
 
 ## Use as an Agent Skill
 
-[`SKILL.md`](SKILL.md) at the repository root is a complete Agent Skill specification. Install it at user level:
+> **One-line install**: tell your agent — "Install the `mininote-cover-design` skill and install the WenYuan Rounded SC font following `assets/fonts/README.md`." The agent will clone the skill, download `WenYuanRoundedSC-Bold.ttf` into `assets/fonts/` and verify rendering. Fonts are not distributed in the repo; install once.
+
+[`SKILL.md`](SKILL.md) at the repository root is a complete Agent Skill specification. To install manually, clone at user level:
 
 ```bash
 git clone https://github.com/cosolar/mininote-cover-design.git \
@@ -150,14 +145,14 @@ git clone https://github.com/cosolar/mininote-cover-design.git \
   .user_skills/mininote-cover-design
 ```
 
-Then ask the agent to use `mininote-cover-design` with an article title or topic. The agent will extract the cover copy, write a JSON config, render the WebP, inspect the result and deliver it.
+Then install the font once as described in [`assets/fonts/README.md`](assets/fonts/README.md), and ask the agent to use `mininote-cover-design` with an article title or topic. The agent will extract the cover copy, write a JSON config, render the WebP, inspect the result and deliver it.
 
 ## Design specification
 
 - Theme: `teal` by default; also `ocean`, `violet`, `sunset`, `forest`, `rose`, `midnight`, `lemon`, `crimson`.
 - Canvas: 1600×900 design, rendered at 1.6x to 2560×1440.
 - Background: saturated mint-teal gradient, dark teal edge glows, soft white center glow, 42px grid and circuit traces.
-- Top: chip, node graph, four JetBrains Mono capsule labels, database, gear, and `01 / 10`, `</>`, `{ }`, `0101`.
+- Top: chip, node graph, four WenYuan Rounded SC capsule labels, database, gear, and `01 / 10`, `</>`, `{ }`, `0101`.
 - Center: kicker → 6 tags → oversized title → subtitle, all horizontally centered.
 - Sides: 4 rounded knowledge cards with dual-tone icon badges and bold rounded labels.
 - Bottom: 5–6 chapter step cards connected by arrows.
@@ -168,11 +163,9 @@ See [`docs/design-spec.md`](docs/design-spec.md) (Chinese) for layout coordinate
 ## License and font notes
 
 - Code, HTML template and documentation: [MIT License](LICENSE).
-- Bundled `JetBrainsMono-Bold.ttf`: [SIL Open Font License 1.1](assets/fonts/JetBrainsMono-OFL.txt).
-- **FZCuYuan** is a commercial font and is not bundled. Obtain a license from FounderType before use.
-- **Faceted Silken Display** is published by Mixfont and declared free for personal and commercial use, but may not be used for AI training or competing font services. Refer to the original author's terms.
-- Generated cover images belong to you, but glyph usage remains subject to the licenses of the fonts used.
+- `WenYuanRoundedSC-Bold.ttf` is licensed under [SIL Open Font License 1.1](https://github.com/takushun-wu/WenYuanFonts/blob/main/LICENSE.md) and is not bundled; install it via [`assets/fonts/README.md`](assets/fonts/README.md).
+- Generated cover images belong to you, but glyph usage remains subject to SIL OFL 1.1.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. Do not commit commercial font files.
+Issues and pull requests are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. Do not commit font binaries to this repository.

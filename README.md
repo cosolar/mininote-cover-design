@@ -65,6 +65,7 @@ MiniNote Cover Design 把一套固定的科技风视觉规范——高饱和主�
 - **JSON 驱动，改字不改版**：标题、标签、侧卡、章节步骤、徽章文案全部写在 JSON 配置里，无需改 HTML。
 - **18 个双色图标 × 8 套配色**：图标为圆角线性风格，主色青绿/蓝绿/叶绿，点缀琥珀橙或珊瑚红，相邻卡片自动错色。
 - **自动质量校验**：渲染后校验输出尺寸必须为 2560×1440；内置示例配置可直接复现。
+- **统一字体与安装指引**：全站统一使用「文渊圆体」（SIL OFL 1.1，可免费商用），`assets/fonts/README.md` 提供一键安装命令，Agent 可按指引自动准备字体。
 - **Agent Skill 友好**：根目录提供完整的 [`SKILL.md`](SKILL.md)，任何支持 Skill 的 Agent 都能按同一套流程工作。
 
 ## 快速开始
@@ -83,18 +84,11 @@ cd mininote-cover-design
 pip install -r requirements.txt
 ```
 
-### 3. 准备字体
+### 3. 安装字体
 
-由于字体版权原因，仓库**不内置**以下两款字体：
+所有文字统一使用**文渊圆体（文源圆体）Bold** `WenYuanRoundedSC-Bold.ttf`（WenYuan Rounded SC，中西文全覆盖，SIL OFL 1.1 免费商用）。字体文件不随仓库分发，按 [`assets/fonts/README.md`](assets/fonts/README.md) 中的命令下载并放入 `assets/fonts/` 即可（Agent 安装技能时也可按同一指引自动完成）。
 
-| 文件名 | 字体 | 获取方式 |
-|---|---|---|
-| `FZCuYuan-M03S.otf` | 方正粗圆简体 | 通过[方正字库官网](https://www.foundertype.com/)获取正式授权 |
-| `FacetedSilkenDisplay.ttf` | Faceted Silken Display | [Mixfont 说明](https://www.mixfont.com/blog/what-it-takes-to-generate-a-chinese-font) / [猫啃网下载页](https://www.maoken.com/freefonts/63027.html)（作者声明可免费商用） |
-
-把字体放进 `assets/fonts/`，保持文件名一致；也可以放在任意目录，运行时用 `--font-dir` 指定。JetBrains Mono Bold 已随仓库内置（SIL OFL 1.1）。
-
-详细授权说明见 [`assets/fonts/README.md`](assets/fonts/README.md)。
+字体也可放在任意目录，运行时用 `--font-dir` 指定。
 
 ### 4. 生成一张封面
 
@@ -202,7 +196,9 @@ OK .../out/kimi-k3.2-flash.webp (1.66 MB, 2560x1440 无损 WebP)
 
 ## 作为 Agent Skill 使用
 
-仓库根目录的 [`SKILL.md`](SKILL.md) 就是一份完整的 Agent Skill 说明。安装方式二选一：
+> **一句话安装**：直接对 Agent 说——「帮我安装 `mininote-cover-design` 技能，并按 `assets/fonts/README.md` 装好文渊圆体字体」。Agent 会克隆技能仓库、下载 `WenYuanRoundedSC-Bold.ttf` 到 `assets/fonts/` 并验证渲染；字体不随仓库分发，安装一次即可。
+
+仓库根目录的 [`SKILL.md`](SKILL.md) 就是一份完整的 Agent Skill 说明。也可以手动安装，方式二选一：
 
 **用户级安装**
 
@@ -220,7 +216,7 @@ git clone https://github.com/cosolar/mininote-cover-design.git \
   .user_skills/mininote-cover-design
 ```
 
-安装后把字体放进技能的 `assets/fonts/` 目录，即可直接对 Agent 说：
+技能与字体都就绪后，即可直接对 Agent 说：
 
 > 用 `mininote-cover-design` 给这篇文章配一张封面，标题突出「……」，标题用「……」作为主标题。
 
@@ -231,9 +227,9 @@ Agent 会读取 `SKILL.md`，提炼标题、标签、四张侧卡和六个章节
 - 主题色：默认 `teal`（薄荷青绿），可选 `ocean`、`violet`、`sunset`、`forest`、`rose`、`midnight`、`lemon`、`crimson`。
 - 画布：1600×900 设计稿，1.6x 渲染为 2560×1440。
 - 背景：高饱和主题色渐变 + 四周深色晕染 + 中心柔白光晕 + 42px 网格与电路线。
-- 顶部：芯片、节点图、4 个 JetBrains Mono 胶囊标签、数据库、齿轮，以及 `01 / 10`、`</>`、`{ }`、`0101`。
+- 顶部：芯片、节点图、4 个文渊圆体胶囊标签、数据库、齿轮，以及 `01 / 10`、`</>`、`{ }`、`0101`。
 - 中央：kicker → 6 个标签 → 超大主标题 → 副标题，全部水平居中。
-- 两侧：4 张圆角知识卡，双色图标徽章 + 方正粗圆大字。
+- 两侧：4 张圆角知识卡，双色图标徽章 + 文渊圆体大字。
 - 底部：5–6 张章节步骤卡，卡间用箭头连接。
 - 不加底部说明行、页脚、页码或「参考资料」章节。
 
@@ -255,9 +251,7 @@ mininote-cover-design/
 │   ├── template.html          # 1600×900 封面模板与 9 套主题 CSS 变量
 │   ├── themes/                # 9 套主题色示例（2560×1440 无损 WebP）
 │   └── fonts/
-│       ├── README.md          # 字体获取与授权说明
-│       ├── JetBrainsMono-Bold.ttf
-│       └── JetBrainsMono-OFL.txt
+│       └── README.md                  # 文渊圆体安装与授权指引（字体二进制不入仓库）
 ├── docs/
 │   ├── configuration.md       # 配置字段、主题色、图标与配色
 │   └── design-spec.md         # 视觉规范与质量检查
@@ -282,7 +276,7 @@ $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 **提示缺少字体怎么办？**
 
-脚本会列出缺少的字体文件。按 [`assets/fonts/README.md`](assets/fonts/README.md) 准备字体，或者用 `--font-dir` 指向已有字体目录。
+字体不随仓库分发。按 [`assets/fonts/README.md`](assets/fonts/README.md) 下载 `WenYuanRoundedSC-Bold.ttf` 放入 `assets/fonts/`，或用 `--font-dir` 指向已有字体目录。
 
 **怎么换主题色？**
 
@@ -304,20 +298,16 @@ $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 欢迎提交 Issue 和 Pull Request。提交前请阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)，并注意：
 
-- 不要提交 `FZCuYuan-M03S.otf`、`FacetedSilkenDisplay.ttf` 等非 MIT 授权的字体文件；
+- 不要把任何字体二进制文件提交到仓库（`.gitignore` 已忽略 `*.ttf` / `*.otf`）；
 - 改动模板后至少渲染一张示例封面并自查 [`docs/design-spec.md`](docs/design-spec.md) 中的质量清单；
 - 新增图标或配色时同步更新 `docs/configuration.md`。
 
 ## 许可证与字体授权
 
 - 本仓库的**代码、HTML 模板与文档**采用 [MIT License](LICENSE)。
-- `assets/fonts/JetBrainsMono-Bold.ttf` 采用 [SIL Open Font License 1.1](assets/fonts/JetBrainsMono-OFL.txt)。
-- **方正粗圆简体**为商业字体，不随仓库分发，请通过方正字库官方渠道获取授权。
-- **Faceted Silken Display** 由 Mixfont 发布，作者声明可免费用于个人与商业项目，但不得用于 AI 训练或开发同类竞争性服务；具体以原作者条款为准。
-- 使用本工具生成的封面图片归你所有，但图片中使用的字形仍受对应字体授权约束；商业发布前请确认字体授权范围。
+- 文渊圆体（文源圆体）`WenYuanRoundedSC-Bold.ttf` 采用 [SIL Open Font License 1.1](https://github.com/takushun-wu/WenYuanFonts/blob/main/LICENSE.md)，可免费用于个人与商业项目；字体文件需自行按 [`assets/fonts/README.md`](assets/fonts/README.md) 安装，不随仓库分发。
+- 使用本工具生成的封面图片归你所有，但图片中使用的字形仍遵循 SIL OFL 1.1 条款。
 
 ## 致谢
 
-- [Mixfont](https://www.mixfont.com/) — Faceted Silken Display
-- [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) — 顶部科技符号字体
-- [方正字库](https://www.foundertype.com/) — 方正粗圆简体
+- [文渊圆体 WenYuan Rounded SC](https://github.com/takushun-wu/WenYuanFonts) — 全站统一字体

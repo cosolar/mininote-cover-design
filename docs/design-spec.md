@@ -42,9 +42,9 @@
 
 1. **背景**：高饱和薄荷青绿渐变 + 四周深青绿晕染 + 中心柔白光晕。
 2. **网格与电路线**：42px 网格 + 电路走线，透明度压低，不抢主体。
-3. **顶部科技装饰带**：芯片、节点图、4 个 JetBrains Mono 胶囊标签、数据库、齿轮，以及 `01 / 10`、`</>`、`{ }`、`0101` 等符号。
+3. **顶部科技装饰带**：芯片、节点图、4 个文渊圆体胶囊标签、数据库、齿轮，以及 `01 / 10`、`</>`、`{ }`、`0101` 等符号。
 4. **中央标题区**：kicker → 6 个关键词标签 → 超大主标题 → 副标题，全部水平居中。
-5. **两侧知识卡**：左上、左下、右上、右下共 4 张；每张包含双色圆角图标徽章 + 方正粗圆大字标签。
+5. **两侧知识卡**：左上、左下、右上、右下共 4 张；每张包含双色圆角图标徽章 + 文渊圆体大字标签。
 6. **底部章节卡**：5–6 张步骤卡，卡间用箭头连接。
 
 ## 4. 配色
@@ -77,14 +77,15 @@
 
 ## 5. 字体
 
+全站统一使用**文渊圆体（文源圆体）Bold** `WenYuanRoundedSC-Bold.ttf`（SIL OFL 1.1，中西文全覆盖；按 `assets/fonts/README.md` 安装）；缺失字符回退系统 YouYuan / Microsoft YaHei。
+
 | 角色 | 字体 | 文件 | 字号 / 处理 |
 |---|---|---|---|
-| 英文主标题 | 方正粗圆 | `FZCuYuan-M03S.otf` | 92–156px，`-webkit-text-stroke: 2.6px` |
-| 中文主标题 | Faceted Silken Display（缺字回退方正粗圆） | `FacetedSilkenDisplay.ttf` | 70–126px，`-webkit-text-stroke: 2.9px` |
-| 关键词标签 | 方正粗圆 | `FZCuYuan-M03S.otf` | 22px，900 字重 |
-| 副标题 | 方正粗圆 | `FZCuYuan-M03S.otf` | 44px，900 字重 |
-| 侧卡 / 步骤卡文字 | 方正粗圆 | `FZCuYuan-M03S.otf` | 32px / 29px，900 字重 |
-| 顶部科技符号 | JetBrains Mono Bold | `JetBrainsMono-Bold.ttf` | 14–16px，700 字重 |
+| 英文主标题 | 文渊圆体 Bold | `WenYuanRoundedSC-Bold.ttf` | 92–156px，`-webkit-text-stroke: 2.6px` |
+| 中文主标题 | 文渊圆体 Bold | `WenYuanRoundedSC-Bold.ttf` | 70–126px，`-webkit-text-stroke: 2.9px` |
+| 关键词标签 / 副标题 | 文渊圆体 Bold | `WenYuanRoundedSC-Bold.ttf` | 22px / 44px，900 字重 |
+| 侧卡 / 步骤卡文字 | 文渊圆体 Bold | `WenYuanRoundedSC-Bold.ttf` | 32px / 29px，900 字重 |
+| 顶部科技符号 | 文渊圆体 Bold | `WenYuanRoundedSC-Bold.ttf` | 14–16px，700 字重 |
 
 标题居中且带描边，是为了在高饱和背景和浅色光晕上保持足够对比度。
 
@@ -121,7 +122,7 @@
 
 - [ ] 主标题水平居中，未被两侧卡片遮挡。
 - [ ] 6 个标签不碰到左右卡片，侧卡与步骤卡文字不换行、不溢出。
-- [ ] 周围文字为方正粗圆，字号足够大且加粗。
+- [ ] 周围文字为文渊圆体，字号足够大且加粗。
 - [ ] 主题色与用户指定一致；用户未指定时为默认 `teal` 薄荷青绿。
 - [ ] 图标颜色有变化，但整体与当前主题协调。
 - [ ] 没有残留 `__…__` 占位符。
